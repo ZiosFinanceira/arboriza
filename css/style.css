@@ -254,7 +254,7 @@ dialog .acoes { justify-content: flex-end; }
 /* =============== acessos e permissões =============== */
 .sem-perm { display: none !important; }
 select:disabled, input:disabled, textarea:disabled { background: var(--fundo); color: var(--suave); cursor: not-allowed; }
-.acesso-lado { position: relative; display: grid; place-items: center; overflow-y: auto; padding: 32px 0 72px; }
+.acesso-lado { position: relative; display: grid; grid-template-rows: 1fr auto; place-items: center; overflow-y: auto; padding: 32px 0 20px; }
 .acesso-card { align-self: auto; justify-self: auto; }
 .ac-bloco { display: flex; flex-direction: column; gap: 12px; }
 .campos-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -268,7 +268,7 @@ select:disabled, input:disabled, textarea:disabled { background: var(--fundo); c
 .papel-desc { margin: -4px 0 0; font-size: 13.5px; color: var(--mangue-2); background: var(--mar-claro); padding: 9px 11px; border-radius: 8px; line-height: 1.4; }
 .voltar { align-self: flex-start; border: 0; background: none; color: var(--mar); font-weight: 600; cursor: pointer; padding: 4px 0; }
 .voltar::before { content: "‹ "; }
-.btn-restrita { position: absolute; left: 22px; bottom: 18px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--borda); background: var(--papel); color: var(--suave); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+.btn-restrita { position: static; justify-self: start; margin: 20px 0 0 22px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--borda); background: var(--papel); color: var(--suave); font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
 .btn-restrita svg { width: 15px; height: 15px; }
 .btn-restrita:hover { color: var(--mangue); border-color: var(--mar); }
 .bloco { display: flex; flex-direction: column; gap: 12px; }
@@ -338,7 +338,7 @@ body[data-aba="gastos"] .app, body[data-aba="acessos"] .app { grid-template-colu
 .interruptor input { accent-color: var(--folha); width: 16px; height: 16px; }
 
 @media (max-width: 900px) {
-  .acesso-lado { padding: 24px 0 72px; }
+  .acesso-lado { padding: 24px 0 20px; }
   .campos-2 { grid-template-columns: 1fr; }
   .chip-perfil { left: 60px; top: 56px; font-size: 12px; }
   body[data-aba="gastos"] .app, body[data-aba="acessos"] .app { grid-template-columns: 1fr; }
@@ -463,8 +463,7 @@ body.imprimindo-placa #placa-impressao { display: block; padding: 24px; }
 
 /* celular: botão da área restrita abaixo do formulário, sem cobrir os campos */
 @media (max-width: 900px) {
-  .btn-restrita { position: static; margin: 4px auto 0; }
-  .acesso-lado { padding-bottom: 32px; }
+  .btn-restrita { justify-self: center; margin: 4px auto 0; }
 }
 
 /* espécie certa */
